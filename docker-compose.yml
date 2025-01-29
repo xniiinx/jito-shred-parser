@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  shred-receiver:
+    build: .
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - .:/app
+
+  jito-proxy:
+    image: jitolabs/jito-shredstream-proxy:latest
+    network_mode: host
+    environment:
+      - RUST_LOG=info
+      - BLOCK_ENGINE_URL=https://mainnet.block-engine.jito.wtf
+      - AUTH_KEYPAIR=/app/my_keypair.json
+      - DESIRED_REGIONS=amsterdam,ny
+      - DEST_IP_PORTS=127.0.0.1:8001
+    volumes:
+      - ./my_keypair.json:/app/my_keypair.json:ro
+    command: shredstream
+    restart: unless-stopped
