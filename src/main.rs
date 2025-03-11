@@ -14,10 +14,10 @@ async fn main() -> io::Result<()> {
         }
     };
 
-    let mut buf = [0; 1024];
+    let mut buf = [0; 65507];
     loop {
         let (len, addr) = socket.recv_from(&mut buf).await?;
         println!("{:?} bytes received from {:?}", len, addr);
-        println!("received {} bytes {:?}", len, &buf[..len]);
+        println!("received {} bytes {:#?}", len, &buf[..len]);
     }
 }
