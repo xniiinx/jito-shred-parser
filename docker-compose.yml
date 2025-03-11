@@ -3,7 +3,7 @@ version: '3.8'
 services:
   shred-receiver:
     build: .
-    network_mode: host
+    # network_mode: host
     ports:
       - "8080:8080"
     restart: unless-stopped
@@ -19,6 +19,7 @@ services:
       - AUTH_KEYPAIR=/app/my_keypair.json
       - DESIRED_REGIONS=amsterdam,ny
       - DEST_IP_PORTS=127.0.0.1:8001
+      - PUBLIC_IP=162.249.175.37
     volumes:
       - ./my_keypair.json:/app/my_keypair.json:ro
     command: shredstream

@@ -19,5 +19,5 @@ async fn main() -> io::Result<()> {
         let (len, addr) = socket.recv_from(&mut buf).await?;
         println!("{:?} bytes received from {:?}", len, addr);
         println!("received {} bytes {:?}", len, &buf[..len]);
-}
+    }
 }

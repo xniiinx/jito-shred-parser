@@ -22,10 +22,14 @@ shred:
 jito:
 	docker-compose logs -f $(JITO-PROXY)
 
+stop:
+	docker stop jito-shred-parser_shred-receiver_1; \
+	docker stop jito-shred-parser_jito-proxy_1; \
+
 remove:
-	docker stop shred-parser-shred-receiver-1; \
-	docker stop shred-parser-jito-proxy-1; \
-	docker rm shred-parser-shred-receiver-1; \
-	docker rm shred-parser-jito-proxy-1; \
-	docker rmi shred-parser-shred-receiver; \
+	docker stop jito-shred-parser_shred-receiver_1; \
+	docker stop jito-shred-parser_jito-proxy_1; \
+	docker rm jito-shred-parser_shred-receiver_1; \
+	docker rm jito-shred-parser_jito-proxy_1; \
+	docker rmi jito-shred-parser_shred-receiver; \
 	docker rmi jitolabs/jito-shredstream-proxy
