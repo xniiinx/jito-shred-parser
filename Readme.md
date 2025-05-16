@@ -1,6 +1,5 @@
 ## Generate New Keypair
 
-
 ```
 solana-keygen new --outfile /root/projects/bob/shred-parser/my_keypair.json
 ```
