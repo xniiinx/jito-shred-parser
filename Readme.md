@@ -9,3 +9,4 @@ solana-keygen new --outfile /root/projects/bob/shred-parser/my_keypair.json
 ```
 solana-keygen pubkey /root/projects/bob/shred-parser/my_keypair.json
 ```
+ 
